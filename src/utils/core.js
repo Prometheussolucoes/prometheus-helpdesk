@@ -82,3 +82,11 @@ function fmtDuracao(min){
   const m = Math.round(min % 60);
   return `${h}h ${pad(m)}m`;
 }
+function patrimoniosLista(c){
+  const extras = String(c.patrimoniosAdicionais || "")
+    .split(",").map(p => p.trim()).filter(Boolean);
+  return [c.patrimonio, ...extras].filter(Boolean);
+}
+function patrimonioCompleto(c){
+  return patrimoniosLista(c).join(", ");
+}

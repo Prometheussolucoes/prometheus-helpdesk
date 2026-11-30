@@ -24,6 +24,7 @@ function sanear(c){
   c.solicitante = c.solicitante || "Não informado";
   c.local = c.local || "Não informado";
   c.patrimonio = c.patrimonio || "N/A";
+  c.patrimoniosAdicionais = c.patrimoniosAdicionais || "";
   c.patrimonioNovo = c.patrimonioNovo || "";
   c.tipo = casarTipo(c.tipo) || c.tipo || "Manutenção";
   c.contrato = c.contrato || "Não informado";
@@ -69,6 +70,7 @@ function criarChamado(dados, reservados){
     solicitante: dados.solicitante,
     local: dados.local,
     patrimonio: dados.patrimonio,
+    patrimoniosAdicionais: dados.patrimoniosAdicionais || "",
     patrimonioNovo: dados.patrimonioNovo || "",
     tipo: dados.tipo || "Manutenção",
     contrato: dados.contrato || "",

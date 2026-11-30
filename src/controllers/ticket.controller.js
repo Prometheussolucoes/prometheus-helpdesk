@@ -1,5 +1,5 @@
 function limparFormNovo(){
-  ["f_solicitante","f_local","f_patrimonio","f_defeito","f_anotacoes","f_equipamentoTipo"].forEach(id => { $("#" + id).value = ""; marcarErro(id, false); });
+  ["f_solicitante","f_local","f_patrimonio","f_patrimoniosAdicionais","f_defeito","f_anotacoes","f_equipamentoTipo"].forEach(id => { $("#" + id).value = ""; marcarErro(id, false); });
   $("#f_abertura").value = paraInput(new Date());
   marcarErro("f_abertura", false);
   mostrarEndereco("f_localEndereco", "");
@@ -64,6 +64,7 @@ $("#btnCriar").addEventListener("click", async () => {
   }
   const c = criarChamado({
     solicitante, local, patrimonio, abertura, contrato,
+    patrimoniosAdicionais: $("#f_patrimoniosAdicionais").value.trim(),
     tipo: $("#f_tipo").value || "Manutenção",
     equipamentoTipo: $("#f_equipamentoTipo").value.trim(),
     defeito: $("#f_defeito").value.trim(),
@@ -149,6 +150,7 @@ function abrirEdicao(id){
   preencherSelectLocal($("#e_local"), c.local);
   mostrarEndereco("e_localEndereco", c.local);
   $("#e_patrimonio").value = c.patrimonio;
+  $("#e_patrimoniosAdicionais").value = c.patrimoniosAdicionais || "";
   preencherSelectTipo($("#e_tipo"), c.tipo);
   preencherSelectContrato($("#e_contrato"), c.contrato === "Não informado" ? "" : c.contrato, "— não informado —");
   $("#e_equipamentoTipo").value = c.equipamentoTipo || "";
@@ -191,6 +193,7 @@ $("#btnSalvarEdicao").addEventListener("click", async () => {
   }
   atualizarChamado(c.id, {
     solicitante, local, patrimonio, status,
+    patrimoniosAdicionais: $("#e_patrimoniosAdicionais").value.trim(),
     tipo: $("#e_tipo").value || c.tipo,
     contrato: $("#e_contrato").value || "",
     equipamentoTipo: $("#e_equipamentoTipo").value.trim(),

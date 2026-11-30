@@ -36,7 +36,7 @@ function renderFila(){
         <div class="ticket-meta">
           <span>Tipo <b>${escapeHtml(c.tipo)}</b></span>
           <span>Local <b>${escapeHtml(c.local)}</b></span>
-          <span>Patrimônio <b>${escapeHtml(c.patrimonio)}</b>${ehInterno(c) ? " <i class=\"internal-use\">uso interno</i>" : ""}</span>
+          <span>Patrimônio <b>${escapeHtml(patrimonioCompleto(c))}</b>${ehInterno(c) ? " <i class=\"internal-use\">uso interno</i>" : ""}</span>
           <span>Aberto em <b>${fmtDataHora(c.abertura)}</b></span>
         </div>
         ${enderecoDe(c.local) ? `<div class="ticket-addr">${escapeHtml(enderecoDe(c.local))}</div>` : ""}
@@ -91,7 +91,7 @@ function renderHistorico(){
       <td>${escapeHtml(c.tipo)}</td>
       <td>${escapeHtml(c.contrato)}</td>
       <td title="${escapeHtml(enderecoDe(c.local))}">${escapeHtml(c.local)}</td>
-      <td class="mono">${escapeHtml(c.patrimonio)}${c.patrimonioNovo ? ` → ${escapeHtml(c.patrimonioNovo)}` : ""}</td>
+      <td class="mono">${escapeHtml(patrimonioCompleto(c))}${c.patrimonioNovo ? ` → ${escapeHtml(c.patrimonioNovo)}` : ""}</td>
       <td class="mono">${fmtDataHoraLinhas(c.abertura)}</td>
       <td class="mono">${fmtDataHoraLinhas(c.conclusao)}</td>
       <td class="mono ${min == null ? "text-muted-2" : "text-ember"}">${min == null ? "Não informado" : fmtDuracao(min)}</td>

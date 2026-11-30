@@ -6,7 +6,8 @@ function paraLinhaSql(c){
     tempo_minutos: tempoAtendimento(c),
     defeito: c.defeito || null, solucao: c.solucao || null, anotacoes: c.anotacoes || null,
     status: c.status, origem: c.origem || "manual",
-    criado_em: c.criadoEm || null, atualizado_em: c.atualizadoEm || null
+    criado_em: c.criadoEm || null, atualizado_em: c.atualizadoEm || null,
+    patrimonios_adicionais: c.patrimoniosAdicionais || null
   };
 }
 function deLinhaSql(r){
@@ -19,6 +20,7 @@ function deLinhaSql(r){
     local: casarPolo(r.local) || r.local || "Não informado",
     patrimonio: r.patrimonio || "N/A",
     patrimonioNovo: r.patrimonio_novo || "",
+    patrimoniosAdicionais: r.patrimonios_adicionais || "",
     tipo: casarTipo(r.tipo) || "Manutenção",
     contrato: casarContrato(r.contrato) || "",
     abertura: abertura.toISOString(),

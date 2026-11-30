@@ -49,7 +49,7 @@ function termoXmlEscape(valor){
 }
 
 function gerarTermoDocumentXml(c){
-  const titulo = TERMO_TITULOS[c.contrato] || TERMO_TITULOS["Computadores"];
+  const titulo = `${TERMO_TITULOS[c.contrato] || TERMO_TITULOS["Computadores"]} – ${c.id}`;
   const comTabela = c.contrato !== "Rede Lógica";
   const { dia, mes, ano } = termoData(c.conclusao || c.abertura);
 
@@ -69,13 +69,14 @@ function gerarTermoDocumentXml(c){
     "@@ENDERECO@@": enderecoDe(c.local) || "",
     "@@SERVICO_NOME@@": termoServicoNome(c),
     "@@EQUIP_TIPO@@": comTabela ? termoTipoEquipamento(c) : "",
-    "@@EQUIP_CODIGO@@": comTabela ? (c.patrimonio || "") : "",
+    "@@EQUIP_CODIGO@@": comTabela ? patrimonioCompleto(c) : "",
     "@@EQUIP_LOCAL@@": comTabela ? String(c.local || "").toUpperCase() : "",
     "@@HORA_ABERTURA@@": termoHora(c.abertura),
     "@@HORA_FECHAMENTO@@": termoHora(c.conclusao),
     "@@DIA@@": String(dia),
     "@@MES@@": mes,
-    "@@ANO@@": String(ano)
+    "@@ANO@@": String(ano),
+    "@@ANOTACOES@@": String(c.anotacoes || "").trim()
   };
   Object.keys(valores).forEach(token => {
     xml = xml.split(token).join(termoXmlEscape(valores[token]));
